@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="{{lang_lang_code}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_reg_page_title}} | MDG Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-login.css">
+  <style>
+    /* ส่วนที่เพิ่มเฉพาะหน้าสมัครสมาชิก (ธีมสีเดียวกับหน้า login) */
+    .is-hidden { display: none !important; }
+    .reg-note { margin: 0 0 6px; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+    .side-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .side-choice label { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid #d7dce5; border-radius: 13px; cursor: pointer; font-size: 0.88rem; }
+    .member-direct-login-card .side-choice input { width: auto; min-height: 0; margin: 0; accent-color: #d71920; }
+    .reg-done { padding: 16px; border-radius: 14px; background: #ecfdf3; color: #067647; font-size: 0.92rem; line-height: 1.6; }
+    .reg-done a { display: inline-block; margin-top: 12px; color: #d71920; font-weight: 700; }
+  </style>
+</head>
+<body class="mdg-red-app">
+
+  <main class="auth-login-page">
+    <div class="lang-bar">
+      {{var_lang_switcher}}
+    </div>
+
+    <div class="auth-official-brand">
+      <img src="assets/images/logo.png" alt="{{lang_brand_name}}" onerror="this.style.display='none'">
+      <span>
+        <b>{{lang_brand_name}}</b>
+        <small>{{lang_brand_sub}}</small>
+      </span>
+    </div>
+
+    <section class="member-direct-login-card" aria-labelledby="register-title">
+      <header>
+        <i aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+        </i>
+        <span>
+          <h2 id="register-title">{{lang_reg_title}}</h2>
+          <p>{{lang_reg_subtitle}}</p>
+        </span>
+      </header>
+
+      <!-- ฟอร์มสมัครสมาชิก -->
+      <form method="POST" action="register.php" class="{{var_form_class}}">
+        <input type="hidden" name="csrf_token" value="{{var_csrf_token}}">
+
+        <label>{{lang_reg_sponsor_code}}
+          <input name="sponsor_code" type="text" value="{{var_sponsor_code}}" autocapitalize="characters" maxlength="64" required>
+        </label>
+
+        <!-- เลือกฝั่งซ้าย/ขวา: จะแสดงเฉพาะเมื่อแอดมินตั้งเป็นโหมด "เลือกฝั่งเอง" -->
+        <div class="{{var_side_block_class}}">
+          <label>{{lang_reg_side_label}}</label>
+          <p class="reg-note">{{lang_reg_side_note}}</p>
+          <div class="side-choice">
+            <label><input type="radio" name="side" value="LEFT" {{var_side_left_checked}}> {{lang_reg_side_left}}</label>
+            <label><input type="radio" name="side" value="RIGHT" {{var_side_right_checked}}> {{lang_reg_side_right}}</label>
+          </div>
+        </div>
+
+        <label>{{lang_reg_display_name}}
+          <input name="display_name" type="text" value="{{var_display_name}}" autocomplete="name" maxlength="100" required>
+        </label>
+
+        <label>{{lang_reg_phone}}
+          <input name="phone" type="tel" value="{{var_phone}}" autocomplete="tel" inputmode="tel" maxlength="20" required>
+        </label>
+
+        <label>{{lang_reg_email}}
+          <input name="email" type="email" value="{{var_email}}" autocomplete="email" maxlength="255">
+        </label>
+
+        <label>{{lang_password}}
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+
+        <label>{{lang_reg_password2}}
+          <input name="password2" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+
+        <p class="member-login-error-message" role="alert">{{var_error_message}}</p>
+
+        <button type="submit" class="member-direct-login-submit">{{lang_reg_btn_submit}} →</button>
+      </form>
+
+      <!-- หน้าสำเร็จ (แสดงเมื่อสมัครแล้วต้องรออนุมัติ) -->
+      <div class="reg-done {{var_done_class}}" role="status">
+        {{var_done_message}}<br>
+        <a href="login.php">{{lang_reg_back_login}}</a>
+      </div>
+
+      <div class="member-login-separator {{var_form_class}}"><span>{{lang_or_text}}</span></div>
+      <a class="member-direct-register {{var_form_class}}" href="login.php">{{lang_reg_have_account}}</a>
+    </section>
+  </main>
+
+</body>
+</html>

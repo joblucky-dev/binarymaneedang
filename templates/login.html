@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="{{lang_lang_code}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_login_page_title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-login.css">
+  <style>.member-login-success-message:empty { display: none; }</style>
+</head>
+<body class="mdg-red-app">
+
+  <main class="auth-login-page">
+    <div class="lang-bar">
+      {{var_lang_switcher}}
+    </div>
+
+    <div class="auth-official-brand">
+      <img src="assets/images/logo.png" alt="{{lang_brand_name}}" onerror="this.style.display='none'">
+      <span>
+        <b>{{lang_brand_name}}</b>
+        <small>{{lang_brand_sub}}</small>
+      </span>
+    </div>
+
+    <section class="member-direct-login-card" aria-labelledby="member-login-title">
+      <header>
+        <i aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+        </i>
+        <span>
+          <h2 id="member-login-title">{{lang_login_title}}</h2>
+          <p>{{lang_login_subtitle}}</p>
+        </span>
+      </header>
+
+      <form method="POST" action="login.php">
+        <label>{{lang_member_code}}
+          <input
+            name="memberCode"
+            type="text"
+            value="{{var_member_code}}"
+            autocomplete="username"
+            autocapitalize="characters"
+            placeholder="{{lang_member_code_hint}}"
+            minlength="2"
+            maxlength="64"
+            required
+          >
+        </label>
+
+        <div>
+          <label for="member-login-password">{{lang_password}}</label>
+          <div class="auth-password">
+            <input
+              id="member-login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="{{lang_password_hint}}"
+              required
+            >
+            <button type="button" class="auth-password-toggle" onclick="togglePassword()" aria-label="{{lang_show_password}}">
+              <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <a class="member-forgot-password" href="forgot-password.php">{{lang_forgot_password}}</a>
+
+        <p class="member-login-success-message" role="status" style="margin:0 0 12px;padding:10px 12px;border-radius:11px;background:#ecfdf3;color:#067647;font-size:0.84rem;font-weight:600;line-height:1.5;">{{var_success_message}}</p>
+        <p class="member-login-error-message" role="alert">{{var_error_message}}</p>
+
+        <button type="submit" class="member-direct-login-submit">{{lang_btn_login}} →</button>
+      </form>
+
+      <div class="member-login-separator"><span>{{lang_or_text}}</span></div>
+
+      <a class="member-direct-register" href="register.php">
+        <span>＋</span> {{lang_btn_register}}
+      </a>
+    </section>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('member-login-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+</body>
+</html>

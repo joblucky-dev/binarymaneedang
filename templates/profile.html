@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_profile_page_title}} | MDG Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-me.css">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background: #f4f5f7; margin: 0; color: #172033; }
+    a { text-decoration: none; }
+    .profile-container { max-width: 720px; margin: 20px auto 80px; padding: 0 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .btn-back { color: #d71920; font-weight: 700; font-size: 0.92rem; }
+    .lang-switch a { color: #475467; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; }
+    .lang-switch a:hover { color: #d71920; }
+
+    .member-badge-bar { background: linear-gradient(135deg, #ef2436, #d71920); color: #fff; border-radius: 20px; padding: 18px 22px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 22px rgba(215,25,32,0.2); }
+    .member-badge-bar b { font-size: 1.1rem; }
+    .tier-tag { background: #fff; color: #d71920; padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; }
+
+    .card-box { background: #fff; border-radius: 22px; padding: 22px; border: 1px solid #f0e3e5; box-shadow: 0 8px 24px rgba(0,0,0,0.04); margin-bottom: 20px; }
+    .card-box h3 { margin: 0 0 16px; color: #d71920; font-size: 1.08rem; }
+
+    .form-grid { display: grid; gap: 14px; }
+    .form-grid label { font-size: 0.84rem; font-weight: 600; color: #172033; display: block; }
+    .form-grid input { width: 100%; min-height: 46px; margin-top: 5px; padding: 10px 14px; border: 1px solid #d7dce5; border-radius: 12px; font-family: inherit; font-size: 0.92rem; box-sizing: border-box; }
+    .form-grid input:focus { border-color: #d71920; outline: 3px solid #fce8ea; }
+
+    .btn-submit { width: 100%; min-height: 48px; margin-top: 6px; border: 0; border-radius: 13px; background: linear-gradient(110deg, #ef2436, #d71920); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(215,25,32,0.2); }
+    .btn-submit:hover { opacity: 0.94; }
+    .btn-secondary { background: #172033; box-shadow: 0 8px 20px rgba(23,32,51,0.15); }
+    .pw-wrap { position: relative; display: block; margin-top: 5px; }
+    .pw-wrap input { margin-top: 0; padding-right: 46px; }
+    .pw-toggle { position: absolute; top: 3px; bottom: 3px; right: 3px; width: 42px; border: 0; border-radius: 10px; background: transparent; color: #475467; display: grid; place-items: center; cursor: pointer; }
+    .pw-toggle:hover { color: #d71920; }
+  </style>
+</head>
+<body class="mdg-red-app">
+
+  <div class="profile-container">
+    <div class="top-bar">
+      <a href="me.php" class="btn-back">{{lang_profile_back_me}}</a>
+      <div class="lang-switch">
+        <a href="?lang=th">ไทย</a> | <a href="?lang=en">EN</a>
+      </div>
+    </div>
+
+    {{var_alert_html}}
+
+    <!-- แถบแสดงรหัสสมาชิก -->
+    <div class="member-badge-bar">
+      <div>
+        <small style="opacity:0.9; display:block;">{{lang_me_member_code}}</small>
+        <b>{{var_member_code}}</b>
+      </div>
+      <span class="tier-tag">{{lang_me_tier}}: {{var_commerce_tier}}</span>
+    </div>
+
+    <!-- ฟอร์มที่ 1: แก้ไขข้อมูลส่วนตัว -->
+    <section class="card-box">
+      <h3>{{lang_profile_info_heading}}</h3>
+      <form method="POST" action="profile.php" class="form-grid">
+        <input type="hidden" name="csrf_token" value="{{var_csrf_token}}">
+        <input type="hidden" name="action" value="update_info">
+
+        <label>{{lang_profile_name_label}}
+          <input type="text" name="display_name" value="{{var_display_name}}" required>
+        </label>
+
+        <label>{{lang_profile_phone_label}}
+          <input type="tel" name="phone" value="{{var_phone}}" placeholder="08XXXXXXXX">
+        </label>
+
+        <label>{{lang_profile_email_label}}
+          <input type="email" name="email" value="{{var_email}}" placeholder="name@example.com">
+        </label>
+
+        <button type="submit" class="btn-submit">{{lang_profile_btn_save_info}}</button>
+      </form>
+    </section>
+
+    <!-- ฟอร์มที่ 2: เปลี่ยนรหัสผ่าน -->
+    <section class="card-box">
+      <h3>{{lang_profile_pass_heading}}</h3>
+      <form method="POST" action="profile.php" class="form-grid">
+        <input type="hidden" name="csrf_token" value="{{var_csrf_token}}">
+        <input type="hidden" name="action" value="change_password">
+
+        <label>{{lang_profile_old_pass}}
+          <span class="pw-wrap">
+            <input type="password" id="old_password" name="old_password" required>
+            <button type="button" class="pw-toggle" onclick="togglePw('old_password', this)" aria-label="{{lang_show_password}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <label>{{lang_profile_new_pass}}
+          <span class="pw-wrap">
+            <input type="password" id="new_password" name="new_password" minlength="6" required>
+            <button type="button" class="pw-toggle" onclick="togglePw('new_password', this)" aria-label="{{lang_show_password}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <label>{{lang_profile_confirm_pass}}
+          <span class="pw-wrap">
+            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required>
+            <button type="button" class="pw-toggle" onclick="togglePw('confirm_password', this)" aria-label="{{lang_show_password}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <button type="submit" class="btn-submit btn-secondary">{{lang_profile_btn_save_pass}}</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function togglePw(id, btn) {
+      var input = document.getElementById(id);
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.innerHTML = show
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+  </script>
+</body>
+</html>

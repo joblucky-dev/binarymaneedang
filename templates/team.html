@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_team_page_title}} | MDG Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-me.css">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background: #f4f5f7; margin: 0; color: #172033; }
+    a { text-decoration: none; }
+    .team-container { max-width: 820px; margin: 20px auto 80px; padding: 0 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .btn-back { color: #d71920; font-weight: 700; font-size: 0.92rem; }
+    .lang-switch a { color: #475467; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; }
+    .lang-switch a:hover { color: #d71920; }
+    .btn-back-root { display: inline-block; margin-bottom: 14px; padding: 6px 14px; background: #fff0f2; color: #d71920; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
+
+    /* ผังต้นไม้ไบนารี */
+    .binary-tree-box { background: #fff; border-radius: 22px; padding: 24px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; margin-bottom: 24px; border: 1px solid #f0e3e5; }
+    .tree-root { display: inline-flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, #ef2436, #d71920); color: #fff; padding: 16px 28px; border-radius: 18px; min-width: 200px; box-shadow: 0 8px 20px rgba(215,25,32,0.25); }
+    .tree-root .tier-pill { background: rgba(255,255,255,0.22); color: #fff; }
+    .tree-root b { font-size: 1.05rem; margin-top: 6px; }
+    .tree-root small { opacity: 0.9; font-size: 0.82rem; }
+
+    .tree-lines { height: 28px; width: 52%; margin: 0 auto; border-left: 2px solid #d0d5dd; border-right: 2px solid #d0d5dd; border-top: 2px solid #d0d5dd; border-radius: 8px 8px 0 0; }
+    .tree-children { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .tree-node { display: flex; flex-direction: column; align-items: center; padding: 18px 12px; border-radius: 18px; border: 1.5px solid #eaecf0; background: #fff; color: #172033; transition: 0.2s; }
+    .tree-node.active-node:hover { border-color: #d71920; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(215,25,32,0.08); }
+    .tree-node.empty-node { border-style: dashed; background: #f9fafb; color: #667085; }
+
+    .side-badge { font-size: 0.72rem; font-weight: 700; color: #667085; margin-bottom: 6px; }
+    .tier-pill { font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 12px; background: #fff0f2; color: #d71920; }
+    .node-avatar { width: 46px; height: 46px; border-radius: 50%; background: #fff0f2; color: #d71920; display: grid; place-items: center; font-size: 1.3rem; margin: 8px 0; }
+    .node-avatar.empty { background: #eaecf0; color: #98a2b3; }
+    .tree-node b { font-size: 0.95rem; }
+    .tree-node small { color: #667085; font-size: 0.8rem; }
+    .view-sub { margin-top: 8px; font-size: 0.75rem; color: #d71920; font-weight: 600; }
+
+    /* ตารางผู้แนะนำตรง */
+    .sponsor-card { background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #f0e3e5; }
+    .sponsor-card h3 { margin: 0 0 14px; font-size: 1.05rem; color: #d71920; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; padding: 10px; background: #f9fafb; color: #475467; border-bottom: 1px solid #eaecf0; }
+    td { padding: 12px 10px; border-bottom: 1px solid #f2f4f7; }
+  </style>
+</head>
+<body class="mdg-red-app">
+
+  <div class="team-container">
+    <div class="top-bar">
+      <a href="me.php" class="btn-back">{{lang_team_back_me}}</a>
+      <div class="lang-switch">
+        <a href="?lang=th">ไทย</a> | <a href="?lang=en">EN</a>
+      </div>
+    </div>
+
+    <section class="binary-tree-box">
+      <h2 style="margin:0 0 14px; color:#d71920; font-size:1.25rem;">{{lang_team_binary_heading}}</h2>
+      {{var_back_to_me_btn}}
+
+      <div>
+        <div class="tree-root">
+          <span class="tier-pill">{{var_root_tier}}</span>
+          <b>{{var_root_name}}</b>
+          <small>{{var_root_code}}</small>
+        </div>
+      </div>
+
+      <div class="tree-lines"></div>
+
+      <div class="tree-children">
+        {{var_left_node_card}}
+        {{var_right_node_card}}
+      </div>
+    </section>
+
+    <section class="sponsor-card">
+      <h3>{{lang_team_direct_heading}} ({{var_direct_count}} {{lang_team_unit_person}})</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>{{lang_team_col_code}}</th>
+              <th>{{lang_team_col_name}}</th>
+              <th>{{lang_team_col_tier}}</th>
+              <th>{{lang_team_col_date}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{var_sponsor_list_html}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

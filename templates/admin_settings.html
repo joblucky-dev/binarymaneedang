@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="{{lang_lang_code}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_adm_page_title}} | MDG Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-me.css">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background: #f4f5f7; margin: 0; color: #172033; }
+    a { text-decoration: none; }
+    .page-wrap { max-width: 760px; margin: 20px auto 80px; padding: 0 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .btn-back { color: #d71920; font-weight: 700; font-size: 0.92rem; }
+    .lang-btn { color: #475467; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; }
+    .lang-btn.active { color: #d71920; }
+    .card-box { background: #fff; border-radius: 22px; padding: 22px; border: 1px solid #f0e3e5; box-shadow: 0 8px 24px rgba(0,0,0,0.04); margin-bottom: 20px; }
+    .card-box h3 { margin: 0 0 14px; color: #d71920; font-size: 1.08rem; }
+    .form-grid { display: grid; gap: 14px; }
+    .form-grid label { font-size: 0.84rem; font-weight: 600; display: block; }
+    .form-grid input, .form-grid select { width: 100%; min-height: 46px; margin-top: 5px; padding: 10px 14px; border: 1px solid #d7dce5; border-radius: 12px; font-family: inherit; font-size: 0.92rem; box-sizing: border-box; background: #fff; }
+    .form-grid input:focus, .form-grid select:focus { border-color: #d71920; outline: 3px solid #fce8ea; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { display: block; margin-top: 4px; color: #667085; font-size: 0.78rem; font-weight: 400; line-height: 1.5; }
+    .example { padding: 10px 14px; border-radius: 12px; background: #fff0f2; color: #a90f18; font-size: 0.88rem; font-weight: 600; }
+    .btn-submit { width: 100%; min-height: 48px; border: 0; border-radius: 13px; background: linear-gradient(110deg, #ef2436, #d71920); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(215,25,32,0.2); }
+    .link-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .link-row a { padding: 8px 14px; border-radius: 12px; background: #fff; border: 1px solid #eaecf0; color: #172033; font-size: 0.85rem; font-weight: 600; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="mdg-red-app">
+  <div class="page-wrap">
+    <div class="top-bar">
+      <a href="me.php" class="btn-back">{{lang_adm_back_me}}</a>
+      <div>{{var_lang_switcher}}</div>
+    </div>
+
+    {{var_alert_html}}
+
+    <form method="POST" action="admin_settings.php" class="form-grid">
+      <input type="hidden" name="csrf_token" value="{{var_csrf_token}}">
+
+      <!-- 1. รหัสสมาชิก -->
+      <section class="card-box">
+        <h3>{{lang_adm_member_heading}}</h3>
+        <div class="form-grid">
+          <div class="two-col">
+            <label>{{lang_adm_member_prefix}}
+              <input type="text" name="member_code_prefix" value="{{var_member_code_prefix}}" maxlength="10" pattern="[A-Za-z0-9]{1,10}" style="text-transform:uppercase;" required>
+            </label>
+            <label>{{lang_adm_member_digits}}
+              <select name="member_code_digits">
+            <option value="3" {{var_sel_mdigits_3}}>3</option>
+            <option value="4" {{var_sel_mdigits_4}}>4</option>
+            <option value="5" {{var_sel_mdigits_5}}>5</option>
+            <option value="6" {{var_sel_mdigits_6}}>6</option>
+            <option value="7" {{var_sel_mdigits_7}}>7</option>
+            <option value="8" {{var_sel_mdigits_8}}>8</option>
+            <option value="9" {{var_sel_mdigits_9}}>9</option>
+            <option value="10" {{var_sel_mdigits_10}}>10</option>
+              </select>
+            </label>
+          </div>
+          <span class="hint">{{lang_adm_member_hint}}</span>
+          <div class="example">{{lang_adm_example}}: {{var_member_code_example}}</div>
+        </div>
+      </section>
+
+      <!-- 2. วางตำแหน่งในสายงานไบนารี -->
+      <section class="card-box">
+        <h3>{{lang_adm_placement_heading}}</h3>
+        <div class="form-grid">
+          <label>{{lang_adm_placement_label}}
+            <select name="placement_mode">
+            <option value="AUTO" {{var_sel_placement_AUTO}}>{{lang_adm_placement_AUTO}}</option>
+            <option value="CHOOSE" {{var_sel_placement_CHOOSE}}>{{lang_adm_placement_CHOOSE}}</option>
+            </select>
+          </label>
+          <span class="hint">{{lang_adm_placement_hint}}</span>
+        </div>
+      </section>
+
+      <!-- 3. สถานะหลังสมัครและการอนุมัติ -->
+      <section class="card-box">
+        <h3>{{lang_adm_status_heading}}</h3>
+        <div class="form-grid">
+          <label>{{lang_adm_status_label}}
+            <select name="register_status">
+            <option value="ACTIVE" {{var_sel_status_ACTIVE}}>{{lang_adm_status_ACTIVE}}</option>
+            <option value="PENDING" {{var_sel_status_PENDING}}>{{lang_adm_status_PENDING}}</option>
+            </select>
+          </label>
+          <label>{{lang_adm_sponsor_label}}
+            <select name="sponsor_can_approve">
+            <option value="0" {{var_sel_sponsor_0}}>{{lang_adm_sponsor_0}}</option>
+            <option value="1" {{var_sel_sponsor_1}}>{{lang_adm_sponsor_1}}</option>
+            </select>
+            <span class="hint">{{lang_adm_sponsor_hint}}</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. เลขที่ออเดอร์ (สำหรับส่งบัญชี) -->
+      <section class="card-box">
+        <h3>{{lang_adm_order_heading}}</h3>
+        <div class="form-grid">
+          <div class="two-col">
+            <label>{{lang_adm_order_prefix}}
+              <input type="text" name="order_no_prefix" value="{{var_order_no_prefix}}" maxlength="6" pattern="[A-Za-z0-9]{1,6}" style="text-transform:uppercase;" required>
+            </label>
+            <label>{{lang_adm_order_digits}}
+              <select name="order_no_digits">
+            <option value="4" {{var_sel_odigits_4}}>4</option>
+            <option value="5" {{var_sel_odigits_5}}>5</option>
+            <option value="6" {{var_sel_odigits_6}}>6</option>
+            <option value="7" {{var_sel_odigits_7}}>7</option>
+            <option value="8" {{var_sel_odigits_8}}>8</option>
+            <option value="9" {{var_sel_odigits_9}}>9</option>
+            <option value="10" {{var_sel_odigits_10}}>10</option>
+              </select>
+            </label>
+          </div>
+          <label>{{lang_adm_order_reset}}
+            <select name="order_no_reset">
+            <option value="MONTHLY" {{var_sel_reset_MONTHLY}}>{{lang_adm_reset_MONTHLY}}</option>
+            <option value="YEARLY" {{var_sel_reset_YEARLY}}>{{lang_adm_reset_YEARLY}}</option>
+            <option value="NEVER" {{var_sel_reset_NEVER}}>{{lang_adm_reset_NEVER}}</option>
+            </select>
+          </label>
+          <span class="hint">{{lang_adm_order_hint}}</span>
+          <div class="example">{{lang_adm_example}}: {{var_order_no_example}}</div>
+        </div>
+      </section>
+
+      <button type="submit" class="btn-submit">{{lang_adm_btn_save}}</button>
+    </form>
+
+    <div class="link-row" style="margin-top:18px;">
+      <a href="approve.php">{{lang_adm_link_approve}}</a>
+    </div>
+  </div>
+</body>
+</html>

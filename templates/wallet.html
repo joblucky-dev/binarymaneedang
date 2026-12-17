@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{lang_wallet_page_title}} | MDG Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/mdg-me.css">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background: #f4f5f7; margin: 0; color: #172033; }
+    a { text-decoration: none; }
+    .wallet-container { max-width: 820px; margin: 20px auto 80px; padding: 0 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .btn-back { color: #d71920; font-weight: 700; font-size: 0.92rem; }
+    .lang-switch a { color: #475467; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; }
+    .lang-switch a:hover { color: #d71920; }
+
+    .balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .bal-card-primary { background: linear-gradient(135deg, #ef2436, #d71920); color: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 10px 26px rgba(215,25,32,0.22); }
+    .bal-card-secondary { background: #fff; color: #172033; border-radius: 22px; padding: 22px; border: 1px solid #f0e3e5; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+    .bal-label { font-size: 0.82rem; opacity: 0.9; display: block; margin-bottom: 6px; }
+    .bal-amount { font-size: 1.65rem; font-weight: 700; }
+
+    .card-box { background: #fff; border-radius: 22px; padding: 22px; border: 1px solid #f0e3e5; box-shadow: 0 8px 24px rgba(0,0,0,0.04); margin-bottom: 20px; }
+    .card-box h3 { margin: 0 0 16px; color: #d71920; font-size: 1.08rem; }
+
+    .form-grid { display: grid; gap: 12px; }
+    .form-grid label { font-size: 0.84rem; font-weight: 600; color: #172033; display: block; }
+    .form-grid input, .form-grid select { width: 100%; min-height: 46px; margin-top: 5px; padding: 10px 14px; border: 1px solid #d7dce5; border-radius: 12px; font-family: inherit; font-size: 0.92rem; box-sizing: border-box; }
+    .form-grid input:focus, .form-grid select:focus { border-color: #d71920; outline: 3px solid #fce8ea; }
+
+    .btn-submit { width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 13px; background: linear-gradient(110deg, #ef2436, #d71920); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(215,25,32,0.2); }
+    .btn-submit:hover { opacity: 0.94; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { text-align: left; padding: 10px; background: #f9fafb; color: #475467; border-bottom: 1px solid #eaecf0; }
+    td { padding: 12px 10px; border-bottom: 1px solid #f2f4f7; }
+
+    @media (max-width: 600px) { .balance-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="mdg-red-app">
+
+  <div class="wallet-container">
+    <div class="top-bar">
+      <a href="me.php" class="btn-back">{{lang_wallet_back_me}}</a>
+      <div class="lang-switch">
+        <a href="?lang=th">ไทย</a> | <a href="?lang=en">EN</a>
+      </div>
+    </div>
+
+    {{var_alert_html}}
+
+    <!-- ยอดเงินทั้ง 2 กระเป๋า -->
+    <div class="balance-grid">
+      <div class="bal-card-primary">
+        <span class="bal-label">{{lang_wallet_commission_label}}</span>
+        <div class="bal-amount">฿{{var_commission_balance}}</div>
+      </div>
+      <div class="bal-card-secondary">
+        <span class="bal-label" style="color:#667085;">{{lang_wallet_purchase_label}}</span>
+        <div class="bal-amount" style="color:#172033;">฿{{var_purchase_balance}}</div>
+      </div>
+    </div>
+
+    <!-- ฟอร์มแจ้งถอนเงิน -->
+    <section class="card-box">
+      <h3>{{lang_wallet_withdraw_heading}}</h3>
+      <form method="POST" action="wallet.php" class="form-grid">
+        <input type="hidden" name="csrf_token" value="{{var_csrf_token}}">
+
+        <label>{{lang_wallet_amount_label}}
+          <input type="number" name="amount" min="100" step="0.01" placeholder="{{lang_wallet_amount_ph}}" required>
+        </label>
+
+        <label>{{lang_wallet_bank_label}}
+          <select name="bank_name" required>
+            <option value="">-- {{lang_wallet_bank_select}} --</option>
+            <option value="KBANK">กสิกรไทย (KBANK)</option>
+            <option value="SCB">ไทยพาณิชย์ (SCB)</option>
+            <option value="KTB">กรุงไทย (KTB)</option>
+            <option value="BBL">กรุงเทพ (BBL)</option>
+            <option value="BAY">กรุงศรีอยุธยา (BAY)</option>
+            <option value="TTB">ทหารไทยธนชาต (TTB)</option>
+            <option value="GSB">ออมสิน (GSB)</option>
+          </select>
+        </label>
+
+        <label>{{lang_wallet_acc_no_label}}
+          <input type="text" name="account_no" placeholder="{{lang_wallet_acc_no_ph}}" required>
+        </label>
+
+        <label>{{lang_wallet_acc_name_label}}
+          <input type="text" name="account_name" value="{{var_default_acc_name}}" required>
+        </label>
+
+        <button type="submit" class="btn-submit">{{lang_wallet_btn_submit}}</button>
+      </form>
+    </section>
+
+    <!-- ประวัติการถอนเงิน -->
+    <section class="card-box">
+      <h3>{{lang_wallet_history_heading}}</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>{{lang_wallet_col_date}}</th>
+              <th>{{lang_wallet_col_bank}}</th>
+              <th>{{lang_wallet_col_amount}}</th>
+              <th>{{lang_wallet_col_status}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{var_history_rows_html}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
